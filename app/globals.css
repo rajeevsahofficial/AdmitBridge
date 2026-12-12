@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "kern" 1, "liga" 1, "calt" 1, "ss01" 1;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-forest;
+    outline-style: solid;
+  }
+  ::selection {
+    @apply bg-forest text-paper;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-7xl px-6 sm:px-10 lg:px-12;
+  }
+  .wrap-narrow {
+    @apply mx-auto w-full max-w-5xl px-6 sm:px-10;
+  }
+  
+  /* Button system */
+  .btn {
+    @apply relative inline-flex items-center justify-center gap-2.5 overflow-hidden px-8 py-4 text-[15px] font-semibold tracking-tight transition-all duration-300 ease-spring;
+    border: 1.5px solid transparent;
+  }
+  .btn::before {
+    content: "";
+    @apply absolute inset-0 opacity-0 transition-opacity duration-300;
+  }
+  .btn:hover::before {
+    @apply opacity-100;
+  }
+  .btn-primary {
+    @apply border-forest bg-forest text-paper shadow-elevation-1;
+  }
+  .btn-primary::before {
+    @apply bg-forest-700;
+  }
+  .btn-primary:hover {
+    @apply shadow-elevation-2;
+  }
+  .btn-outline {
+    @apply border-forest-300 bg-transparent text-forest shadow-inset-border;
+  }
+  .btn-outline::before {
+    @apply bg-forest text-paper;
+  }
+  .btn-outline:hover {
+    @apply border-forest text-paper shadow-elevation-1;
+  }
+  .btn-ghost {
+    @apply border-transparent bg-forest-50 text-forest;
+  }
+  .btn-ghost:hover {
+    @apply bg-forest-100;
+  }
+
+  /* Section system */
+  .section {
+    @apply relative py-24 sm:py-32 lg:py-40;
+  }
+  .section-compact {
+    @apply relative py-16 sm:py-20 lg:py-24;
+  }
+
+  /* Typography system */
+  .h1 {
+    @apply text-5xl font-bold tracking-tightest text-forest sm:text-6xl lg:text-7xl;
+    text-wrap: balance;
+    line-height: 1.05;
+  }
+  .h2 {
+    @apply text-4xl font-bold tracking-tighter text-forest sm:text-5xl lg:text-6xl;
+    text-wrap: balance;
+    line-height: 1.08;
+  }
+  .h3 {
+    @apply text-2xl font-semibold tracking-tight text-forest sm:text-3xl lg:text-4xl;
+    text-wrap: balance;
+    line-height: 1.15;
+  }
+  .h4 {
+    @apply text-xl font-semibold tracking-tight text-forest sm:text-2xl;
+    line-height: 1.25;
+  }
+  .lead {
+    @apply max-w-prose text-lg leading-relaxed text-ink/70 sm:text-xl sm:leading-relaxed;
+    text-wrap: pretty;
+  }
+  .body-lg {
+    @apply text-base leading-relaxed text-ink/75 sm:text-lg;
+    text-wrap: pretty;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-widest text-ink-mute;
+    letter-spacing: 0.15em;
+  }
+
+  /* Card system */
+  .card {
+    @apply relative overflow-hidden border border-forest/15 bg-paper transition-all duration-400 ease-spring;
+  }
+  .card-hover {
+    @apply card;
+  }
+  .card-hover:hover {
+    @apply border-forest/30 shadow-elevation-2;
+    transform: translateY(-2px);
+  }
+  .card-glass {
+    @apply relative overflow-hidden border border-forest/10;
+    background: rgba(248, 247, 242, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+  }
+
+  /* Divider system */
+  .divider-h {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-forest/20 to-transparent;
+  }
+  .divider-v {
+    @apply h-full w-px bg-gradient-to-b from-transparent via-forest/20 to-transparent;
+  }
+
+  /* Form elements */
+  .input-field {
+    @apply w-full border border-forest/25 bg-paper px-5 py-4 text-[15px] text-ink placeholder:text-ink-mute transition-all duration-250;
+    @apply focus:border-forest/60 focus:outline-none focus:ring-2 focus:ring-forest/10;
+  }
+  .input-field:hover {
+    @apply border-forest/40;
+  }
+  .input-label {
+    @apply mb-2 block text-sm font-semibold tracking-tight text-forest;
+  }
+
+  /* Decoration utilities */
+  .pattern-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.025'/%3E%3C/svg%3E");
+  }
+  .pattern-dots {
+    background-image: radial-gradient(circle, rgba(18,63,56,0.05) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .pattern-grid {
+    background-image: 
+      linear-gradient(rgba(18,63,56,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18,63,56,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Link styling */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: "";
+    @apply absolute bottom-0 left-0 h-px w-0 bg-forest transition-all duration-300 ease-spring;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* Geometric decorations */
+  .geo-corner {
+    @apply pointer-events-none absolute opacity-10;
+  }
+  .geo-corner::before,
+  .geo-corner::after {
+    content: "";
+    @apply absolute bg-forest;
+  }
+  .geo-corner-tl {
+    @apply geo-corner left-0 top-0;
+  }
+  .geo-corner-tl::before {
+    @apply h-px w-16;
+    top: 0;
+    left: 0;
+  }
+  .geo-corner-tl::after {
+    @apply h-16 w-px;
+    top: 0;
+    left: 0;
+  }
+
+  /* Number badge */
+  .number-badge {
+    @apply flex h-12 w-12 items-center justify-center border border-forest/20 bg-forest-50 text-sm font-bold text-forest;
+  }
+
+  /* Stat counter */
+  .stat-counter {
+    @apply tabular-nums;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .transition-spring {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+  .transform-3d {
+    transform-style: preserve-3d;
+  }
+}
